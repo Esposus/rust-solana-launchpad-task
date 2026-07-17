@@ -5,7 +5,7 @@ pub const PRICE_DECIMALS: u8 = 6;
 pub mod state;
 pub use state::OracleState;
 
-declare_id!("4cuvLFFqhaKnTHfeq2FtTUvgudRSe7wq982fA9PBUqBU");
+declare_id!("9fiVLboCnjA6JxURtF49WhioMvmKVgy9YFCb5FfQGiJb");
 
 fn apply_price_update(oracle: &mut OracleState, new_price: u64, current_slot: u64) -> Result<()> {
     oracle.price = new_price;
@@ -31,7 +31,11 @@ pub mod sol_usd_oracle {
         require!(new_price > 0, OracleError::InvalidPrice);
 
         let oracle = &mut ctx.accounts.oracle;
-        require_keys_eq!(ctx.accounts.admin.key(), oracle.admin, OracleError::Unauthorized);
+        require_keys_eq!(
+            ctx.accounts.admin.key(),
+            oracle.admin,
+            OracleError::Unauthorized
+        );
 
         let current_slot = Clock::get()?.slot;
         apply_price_update(oracle, new_price, current_slot)
