@@ -11,15 +11,10 @@ import {
 import { ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID } from "@solana/spl-token";
 import { expect } from "chai";
 import path from "path";
-import { createRequire } from "module";
-import { fileURLToPath } from "url";
+
 import BN from "bn.js";
-const require = createRequire(import.meta.url);
 const oracleIdl = require("../target/idl/sol_usd_oracle.json");
 const minterIdl = require("../target/idl/token_minter.json");
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 const ORACLE_PROGRAM_ID = new PublicKey("4cuvLFFqhaKnTHfeq2FtTUvgudRSe7wq982fA9PBUqBU");
 const MINTER_PROGRAM_ID = new PublicKey("E5erGzaxgCwHqH7RjLXLGWziXj8CXpyN7zW6BRodfFnE");
